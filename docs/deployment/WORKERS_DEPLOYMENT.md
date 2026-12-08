@@ -76,7 +76,8 @@ npm run deploy        # 构建 + 部署
 npm run deploy:prod   # 构建 + 出版校验 + 部署（镜像 CI 门禁，推荐用于正式发布）
 ```
 
-- 对外规范地址: `https://high-end-portfolio.1229773363.workers.dev`（Worker `high-end-portfolio`，无末尾斜杠，无自定义域名）。构建时把 `NEXT_PUBLIC_SITE_URL` 设成这个值，或留空以使用代码默认值，这样 metadata、sitemap、robots 和 RSS 都指向它。
+- Worker 主机名: `https://high-end-portfolio.<subdomain>.workers.dev`（部署目标，不是对外规范地址）
+- 对外规范地址: `https://high-end-portfolio.vercel.app`（无末尾斜杠）。构建时把 `NEXT_PUBLIC_SITE_URL` 设成这个值，或留空以使用代码默认值，这样 metadata、sitemap、robots 和 RSS 都指向它。
 - 曾有的 `[env.production]`（`high-end-portfolio-prod`，workers_dev=false、无路由）从未被使用，已于 2026-10-11 删除。若将来需要独立生产域名，需先配置 routes 或启用 workers.dev 再接回独立环境。
 
 ## 🔧 本地测试

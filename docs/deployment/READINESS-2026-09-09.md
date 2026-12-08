@@ -39,4 +39,4 @@ Condition 2 above is resolved by removing, not wiring: the unused `[env.producti
 
 ## 2026-12-08 addendum
 
-The live public site, and the canonical origin for metadata, sitemap, robots, and RSS, is `https://high-end-portfolio.1229773363.workers.dev` (Worker `high-end-portfolio`, account subdomain `1229773363`, no custom domain). Leave `NEXT_PUBLIC_SITE_URL` unset or set it to that origin.
+The canonical public site URL is `https://high-end-portfolio.vercel.app` (no trailing slash). `NEXT_PUBLIC_SITE_URL` overrides the code default; leave it unset or set it to that origin. The "Built canonical URL" bullet in the 2026-09-09 audit records what that build embedded. Cloudflare deploy remains. A `workers.dev` hostname is the Worker endpoint, not the public canonical, unless a build sets `NEXT_PUBLIC_SITE_URL` to it.
