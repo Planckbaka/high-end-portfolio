@@ -318,8 +318,8 @@ git reset --hard v0.1.0
 - [ ] 验证部署
 
   ```bash
-  # 访问网站确认更新
-  open https://high-end-portfolio.1229773363.workers.dev
+  # 访问对外站点确认更新
+  open https://high-end-portfolio.vercel.app
   ```
 
 - [ ] 创建 GitHub Release（可选）

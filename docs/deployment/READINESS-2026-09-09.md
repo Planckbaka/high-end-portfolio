@@ -13,7 +13,7 @@ The existing OpenNext / Workers application builds and passes a Wrangler deploym
 - POST `/api/contact` with `{}`: 400 JSON; the same invalid body with an untrusted Origin: 403 JSON. Neither request can reach email sending.
 - Before the runtime fix, POST returned 500 (`Cannot read properties of undefined (reading 'default')` in the generated component loader).
 - 97 Jest tests pass; ESLint and TypeScript checks pass.
-- Built canonical URL: `https://high-end-portfolio.1229773363.workers.dev`.
+- Built canonical URL recorded by this 2026-09-09 audit: `https://high-end-portfolio.1229773363.workers.dev`. The current public canonical is `https://high-end-portfolio.vercel.app` (see the 2026-12-08 addendum).
 
 ## Remaining publication conditions
 
@@ -36,3 +36,7 @@ Cloudflare now recommends vinext for new projects; this audit retains the existi
 ## 2026-10-11 addendum
 
 Condition 2 above is resolved by removing, not wiring: the unused `[env.production]` block was deleted from `wrangler.toml` because no script or CI job ever targeted it (`workers_dev = false`, no routes — deploying it would have produced an unreachable Worker). There is one production Worker: the default `high-end-portfolio`, which both CI's `production`-gated workflow and local deploy scripts target. `npm run deploy:prod` is now the verified production path (`build:cf` + `scripts/check-publication.mjs` + deploy), mirroring CI's gate. Separately, `resume.pdf` was added to `public/.assetsignore` so it is no longer published at `/resume.pdf`.
+
+## 2026-12-08 addendum
+
+The canonical public site URL is `https://high-end-portfolio.vercel.app` (no trailing slash). `NEXT_PUBLIC_SITE_URL` overrides the code default; leave it unset or set it to that origin. The "Built canonical URL" bullet in the 2026-09-09 audit records what that build embedded. Cloudflare deploy remains. A `workers.dev` hostname is the Worker endpoint, not the public canonical, unless a build sets `NEXT_PUBLIC_SITE_URL` to it.

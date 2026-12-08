@@ -125,7 +125,7 @@ npx wrangler secret put RESEND_API_KEY
 npm run deploy
 
 # 3. 测试生产环境
-open https://high-end-portfolio.1229773363.workers.dev/contact
+open https://high-end-portfolio.vercel.app/contact
 ```
 
 ## 🔍 验证配置
@@ -142,7 +142,7 @@ open https://high-end-portfolio.1229773363.workers.dev/contact
 
 ### 生产环境验证
 
-1. 访问 <https://high-end-portfolio.1229773363.workers.dev/contact>
+1. 访问 <https://high-end-portfolio.vercel.app/contact>
 2. 填写表单并提交
 3. 检查 Gmail 收件箱
 
@@ -279,7 +279,7 @@ git commit -m "feat: update contact form"
 npm run deploy
 
 # 3. 测试
-open https://high-end-portfolio.1229773363.workers.dev/contact
+open https://high-end-portfolio.vercel.app/contact
 ```
 
 ## 📚 相关资源
