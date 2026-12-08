@@ -59,6 +59,8 @@ binding = "ASSETS"
    https://high-end-portfolio.<your-subdomain>.workers.dev
    ```
 
+   这是 Worker 主机名。对外规范地址是 `https://high-end-portfolio.vercel.app`（无末尾斜杠）。metadata、sitemap、robots 和 RSS 使用代码默认值，除非构建时设置了 `NEXT_PUBLIC_SITE_URL`。
+
 ### 后续部署
 
 直接运行：

@@ -13,7 +13,7 @@ The existing OpenNext / Workers application builds and passes a Wrangler deploym
 - POST `/api/contact` with `{}`: 400 JSON; the same invalid body with an untrusted Origin: 403 JSON. Neither request can reach email sending.
 - Before the runtime fix, POST returned 500 (`Cannot read properties of undefined (reading 'default')` in the generated component loader).
 - 97 Jest tests pass; ESLint and TypeScript checks pass.
-- Built canonical URL: `https://high-end-portfolio.1229773363.workers.dev`.
+- Built canonical URL recorded by this 2026-09-09 audit: `https://high-end-portfolio.1229773363.workers.dev`. The current public canonical is `https://high-end-portfolio.vercel.app` (see the 2026-12-08 addendum).
 
 ## Remaining publication conditions
 

@@ -4,6 +4,8 @@ An English personal engineering blog about Go backends, Python workloads, and th
 
 Public site: https://high-end-portfolio.vercel.app
 
+Cloudflare Workers can still host a deploy. Canonical metadata uses this Vercel origin unless `NEXT_PUBLIC_SITE_URL` is set at build time.
+
 The site includes 18 articles and six runnable [Engineering Labs](labs/README.md). Experiments use synthetic inputs and CPU execution; they do not claim production or GPU performance.
 
 ## Run locally
