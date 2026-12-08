@@ -201,23 +201,23 @@ npm run deploy
 ```bash
 ✨ Success! Uploaded XX files
 Deployed high-end-portfolio triggers
-  https://high-end-portfolio.<subdomain>.workers.dev
+  https://high-end-portfolio.1229773363.workers.dev
 Current Version ID: [新的版本ID]
 ```
 
-Wrangler 打印的 `workers.dev` 地址是 Worker 主机名，不是对外规范 URL。
+这个 `workers.dev` 地址就是对外规范 URL。Vercel 可以另外部署镜像。
 
 ### 2. 访问网站验证
 
 ```bash
 # 对外规范站点
-open https://high-end-portfolio.vercel.app
+open https://high-end-portfolio.1229773363.workers.dev
 ```
 
 或使用 curl 测试：
 
 ```bash
-curl -I https://high-end-portfolio.vercel.app
+curl -I https://high-end-portfolio.1229773363.workers.dev
 ```
 
 ### 3. 查看实时日志
@@ -340,7 +340,7 @@ chmod +x scripts/deploy.sh
 # 1. 清除浏览器缓存（Cmd+Shift+R 或 Ctrl+Shift+R）
 # 2. 或使用隐私模式访问
 # 3. 或在 URL 后添加查询参数
-https://high-end-portfolio.vercel.app/?v=2
+https://high-end-portfolio.1229773363.workers.dev/?v=2
 ```
 
 ### Q2: 部署失败怎么办？
