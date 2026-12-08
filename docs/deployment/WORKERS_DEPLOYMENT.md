@@ -56,10 +56,10 @@ binding = "ASSETS"
    部署成功后，Wrangler 会显示你的 Worker URL：
 
    ```
-   https://high-end-portfolio.<your-subdomain>.workers.dev
+   https://high-end-portfolio.1229773363.workers.dev
    ```
 
-   这是 Worker 主机名。对外规范地址是 `https://high-end-portfolio.vercel.app`（无末尾斜杠）。metadata、sitemap、robots 和 RSS 使用代码默认值，除非构建时设置了 `NEXT_PUBLIC_SITE_URL`。
+   这是对外规范地址（无末尾斜杠，无自定义域名）。Vercel 仍可部署镜像，但 metadata、sitemap、robots 和 RSS 默认指向这个 Workers 地址，除非构建时设置了 `NEXT_PUBLIC_SITE_URL`。
 
 ### 后续部署
 
@@ -78,8 +78,7 @@ npm run deploy        # 构建 + 部署
 npm run deploy:prod   # 构建 + 出版校验 + 部署（镜像 CI 门禁，推荐用于正式发布）
 ```
 
-- Worker 主机名: `https://high-end-portfolio.<subdomain>.workers.dev`（部署目标，不是对外规范地址）
-- 对外规范地址: `https://high-end-portfolio.vercel.app`（无末尾斜杠）。构建时把 `NEXT_PUBLIC_SITE_URL` 设成这个值，或留空以使用代码默认值，这样 metadata、sitemap、robots 和 RSS 都指向它。
+- 对外规范地址: `https://high-end-portfolio.1229773363.workers.dev`（Worker `high-end-portfolio`，无末尾斜杠，无自定义域名）。Vercel 部署是镜像，不作为默认 canonical。构建时把 `NEXT_PUBLIC_SITE_URL` 设成这个 Workers 地址，或留空以使用代码默认值。
 - 曾有的 `[env.production]`（`high-end-portfolio-prod`，workers_dev=false、无路由）从未被使用，已于 2026-10-11 删除。若将来需要独立生产域名，需先配置 routes 或启用 workers.dev 再接回独立环境。
 
 ## 🔧 本地测试

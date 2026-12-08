@@ -76,7 +76,7 @@ binding = "ASSETS"                       # 资产绑定名称
 
 ```toml
 [vars]
-NEXT_PUBLIC_SITE_URL = "https://high-end-portfolio.vercel.app"
+NEXT_PUBLIC_SITE_URL = "https://high-end-portfolio.1229773363.workers.dev"
 NEXT_PUBLIC_SITE_NAME = "Your Portfolio"
 ```
 

@@ -13,7 +13,7 @@
 
 Deployment is now manual (`workflow_dispatch`) and runs the reusable CI workflow before deploying. Both frontend/content/Worker checks and CPU labs must succeed. The production job references the GitHub `production` environment; maintainers must configure required reviewers in GitHub to enable human approval. Merely naming an environment does not enable protection.
 
-The deploy target remains the default `high-end-portfolio` Worker (`--env ''`). The canonical public URL is `https://high-end-portfolio.vercel.app`. Leave `NEXT_PUBLIC_SITE_URL` unset to use that origin, or set it at build time only when metadata should advertise a different host. Configure Cloudflare credentials as secrets. No workflow was dispatched and no deployment occurred during this update.
+The deploy target remains the default `high-end-portfolio` Worker (`--env ''`). The canonical public URL is `https://high-end-portfolio.1229773363.workers.dev`. Vercel may deploy a mirror; leave `NEXT_PUBLIC_SITE_URL` unset so metadata uses the Workers origin. Configure Cloudflare credentials as secrets. No workflow was dispatched and no deployment occurred during this update.
 
 ## Sources
 

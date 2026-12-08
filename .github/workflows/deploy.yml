@@ -29,13 +29,13 @@ jobs:
       - name: Build for Cloudflare
         run: npm run build:cf
         env:
-          # Canonical public URL. Override with the NEXT_PUBLIC_SITE_URL
-          # repository or environment variable. Unset uses the Vercel origin.
-          NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL || 'https://high-end-portfolio.vercel.app' }}
+          # Public canonical origin. Unset uses the Workers URL.
+          # Vercel is a separate deploy and should use the same origin.
+          NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL || 'https://high-end-portfolio.1229773363.workers.dev' }}
       - name: Verify publication
         run: node scripts/check-publication.mjs
         env:
-          NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL || 'https://high-end-portfolio.vercel.app' }}
+          NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL || 'https://high-end-portfolio.1229773363.workers.dev' }}
       - name: Deploy default Worker
         run: npx wrangler deploy --env= --keep-vars
         env:

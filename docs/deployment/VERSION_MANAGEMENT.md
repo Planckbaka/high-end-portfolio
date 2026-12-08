@@ -319,7 +319,7 @@ git reset --hard v0.1.0
 
   ```bash
   # 访问对外站点确认更新
-  open https://high-end-portfolio.vercel.app
+  open https://high-end-portfolio.1229773363.workers.dev
   ```
 
 - [ ] 创建 GitHub Release（可选）
