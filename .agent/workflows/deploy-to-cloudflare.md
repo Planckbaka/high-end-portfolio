@@ -34,7 +34,7 @@ description: 如何部署项目到 Cloudflare Pages
    - 例如：
 
      ```bash
-     NEXT_PUBLIC_SITE_URL=https://your-site.pages.dev
+     NEXT_PUBLIC_SITE_URL=https://high-end-portfolio.vercel.app
      NEXT_PUBLIC_SITE_NAME=Your Portfolio
      ```
 
@@ -142,7 +142,7 @@ git push origin main
 
 ## 验证部署
 
-部署成功后，访问你的网站 URL（通常是 `https://high-end-portfolio.pages.dev`）：
+部署成功后，访问对外站点 `https://high-end-portfolio.vercel.app`：
 
 1. **检查首页**：确保首页正常显示
 2. **检查路由**：测试 `/articles`、`/contact` 等页面

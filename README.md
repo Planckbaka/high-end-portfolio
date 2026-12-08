@@ -2,6 +2,8 @@
 
 An English personal engineering blog about Go backends, Python workloads, and the mechanics of model inference. Built with Next.js 16, React 19, Tailwind CSS 4, and the OpenNext Cloudflare adapter.
 
+Public site: https://high-end-portfolio.vercel.app
+
 The site includes 18 articles and six runnable [Engineering Labs](labs/README.md). Experiments use synthetic inputs and CPU execution; they do not claim production or GPU performance.
 
 ## Run locally

@@ -40,7 +40,11 @@ const loaderLines = [
 await fs.writeFile(path.join(contentDir, "index.ts"), loaderLines.join("\n"));
 
 const site = {
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://high-end-portfolio.1229773363.workers.dev",
+  // Keep in sync with src/config/site.ts. No trailing slash.
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://high-end-portfolio.vercel.app").replace(
+    /\/+$/,
+    ""
+  ),
   title: "Akiwayne | Backend & AI Engineering",
   description:
     "Notes on Go backends, Python engineering, and model inference. Implementations, reproducible experiments, and the decisions behind them.",

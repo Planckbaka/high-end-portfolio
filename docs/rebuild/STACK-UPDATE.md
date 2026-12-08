@@ -13,7 +13,7 @@
 
 Deployment is now manual (`workflow_dispatch`) and runs the reusable CI workflow before deploying. Both frontend/content/Worker checks and CPU labs must succeed. The production job references the GitHub `production` environment; maintainers must configure required reviewers in GitHub to enable human approval. Merely naming an environment does not enable protection.
 
-The deploy target remains the default `high-end-portfolio` Worker (`--env ''`), not the unconfigured Wrangler `production` environment. Set `NEXT_PUBLIC_SITE_URL` as a GitHub environment/repository variable when changing the hostname; configure Cloudflare credentials as secrets. No workflow was dispatched and no deployment occurred during this update.
+The deploy target remains the default `high-end-portfolio` Worker (`--env ''`), not the unconfigured Wrangler `production` environment. The canonical public URL is `https://high-end-portfolio.vercel.app`. Set `NEXT_PUBLIC_SITE_URL` to that origin as a GitHub environment/repository variable when the hostname should differ from the code default; configure Cloudflare credentials as secrets. No workflow was dispatched and no deployment occurred during this update.
 
 ## Sources
 

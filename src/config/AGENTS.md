@@ -23,7 +23,7 @@ Centralized configuration and static data for the portfolio site. All site metad
 ### Working In This Directory
 - `data.ts` contains the fallback article data used when articles-data.json hasn't been generated yet
 - `projects` array in `data.ts` references image paths in `public/images/`
-- `site.ts` reads `NEXT_PUBLIC_SITE_URL` env var with a Cloudflare Workers fallback
+- `site.ts` reads `NEXT_PUBLIC_SITE_URL`, defaulting to `https://high-end-portfolio.vercel.app` (no trailing slash)
 - When adding new pages, add nav items to `navItems` in `data.ts`
 
 ### Testing Requirements

@@ -97,7 +97,7 @@ open http://localhost:3000/contact
 npm run deploy
 
 # 2. 访问网站
-open https://high-end-portfolio.1229773363.workers.dev/contact
+open https://high-end-portfolio.vercel.app/contact
 
 # 3. 填写表单并提交
 # 4. 检查 Gmail
