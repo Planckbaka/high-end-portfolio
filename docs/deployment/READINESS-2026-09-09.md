@@ -13,7 +13,7 @@ The existing OpenNext / Workers application builds and passes a Wrangler deploym
 - POST `/api/contact` with `{}`: 400 JSON; the same invalid body with an untrusted Origin: 403 JSON. Neither request can reach email sending.
 - Before the runtime fix, POST returned 500 (`Cannot read properties of undefined (reading 'default')` in the generated component loader).
 - 97 Jest tests pass; ESLint and TypeScript checks pass.
-- Built canonical URL recorded by this 2026-09-09 audit: `https://high-end-portfolio.1229773363.workers.dev`. The current public canonical is `https://high-end-portfolio.vercel.app` (see the 2026-12-08 addendum).
+- Built canonical URL: `https://high-end-portfolio.1229773363.workers.dev`. That host remains the public canonical (see the 2026-12-08 addendum).
 
 ## Remaining publication conditions
 
@@ -39,4 +39,4 @@ Condition 2 above is resolved by removing, not wiring: the unused `[env.producti
 
 ## 2026-12-08 addendum
 
-The canonical public site URL is `https://high-end-portfolio.vercel.app` (no trailing slash). `NEXT_PUBLIC_SITE_URL` overrides the code default; leave it unset or set it to that origin. The "Built canonical URL" bullet in the 2026-09-09 audit records what that build embedded. Cloudflare deploy remains. A `workers.dev` hostname is the Worker endpoint, not the public canonical, unless a build sets `NEXT_PUBLIC_SITE_URL` to it.
+The public canonical origin is `https://high-end-portfolio.1229773363.workers.dev` (Worker `high-end-portfolio`, account subdomain `1229773363`, no custom domain). Vercel may deploy a mirror; it is not the default origin for metadata, sitemap, robots, or RSS. Leave `NEXT_PUBLIC_SITE_URL` unset or set it to the Workers origin.

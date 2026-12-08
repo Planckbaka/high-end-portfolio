@@ -65,7 +65,7 @@ Many pages use a Server Component wrapper that imports a Client Component (e.g.,
 
 ### Environment Variables
 
-- `NEXT_PUBLIC_SITE_URL` - Canonical public site URL for SEO (default `https://high-end-portfolio.vercel.app`, no trailing slash)
+- `NEXT_PUBLIC_SITE_URL` - Canonical public site URL for SEO (default `https://high-end-portfolio.1229773363.workers.dev`, no trailing slash)
 - `NEXT_PUBLIC_SITE_NAME` - Site name
 - `RESEND_API_KEY` - API key for contact form email (server-only)
 - `CONTACT_EMAIL` - optional override for the delivery address (defaults to the site author's email)

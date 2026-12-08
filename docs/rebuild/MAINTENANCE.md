@@ -41,7 +41,7 @@ The lab packager includes only source, README and result formats; hidden directo
 
 `src/config/site.ts` owns identity and canonical URLs; `src/config/data.ts` owns navigation and verified project descriptions. Change these rather than scattering identity claims through components. No unverified employment history or metrics should be added.
 
-The canonical public URL is `https://high-end-portfolio.vercel.app` (no trailing slash). `NEXT_PUBLIC_SITE_URL` overrides it at build time, including Cloudflare Workers builds. Leave it unset, or set it to that origin, so metadata, sitemap, robots, and RSS stay on the public site.
+The canonical public URL is `https://high-end-portfolio.1229773363.workers.dev` (no trailing slash, no custom domain). Vercel may deploy a mirror. Leave `NEXT_PUBLIC_SITE_URL` unset, or set it to the Workers origin, so metadata, sitemap, robots, and RSS stay on that host.
 
 `src/app/globals.css` is the design source of truth. Theme follows the system initially; light/dark controls persist a manual choice through next-themes. To restore the system default, remove the site's stored theme preference. Both themes use the same layout. Native scrolling and visible keyboard focus are intentional.
 

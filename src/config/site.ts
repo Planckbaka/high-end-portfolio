@@ -8,10 +8,13 @@ export const siteConfig = {
   title: "Akiwayne | Backend & AI Engineering",
   description:
     "Notes on Go backends, Python engineering, and model inference. Implementations, reproducible experiments, and the decisions behind them.",
-  // Canonical public origin, no trailing slash. Keep in sync with
-  // scripts/generate-articles-data.mjs. NEXT_PUBLIC_SITE_URL overrides this
-  // (including a Cloudflare build that should advertise a different host).
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://high-end-portfolio.vercel.app").replace(
+  // Public canonical origin (Cloudflare Workers). No trailing slash.
+  // Keep in sync with scripts/generate-articles-data.mjs.
+  // NEXT_PUBLIC_SITE_URL overrides this. Vercel deploys should leave it unset
+  // so metadata stays on this origin.
+  url: (
+    process.env.NEXT_PUBLIC_SITE_URL || "https://high-end-portfolio.1229773363.workers.dev"
+  ).replace(
     /\/+$/,
     ""
   ),

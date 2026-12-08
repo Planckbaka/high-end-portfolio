@@ -15,11 +15,11 @@ describe("siteConfig url", () => {
 
   it("defaults to the Vercel production origin with no trailing slash", async () => {
     delete process.env.NEXT_PUBLIC_SITE_URL;
-    await expect(loadUrl()).resolves.toBe("https://high-end-portfolio.vercel.app");
+    await expect(loadUrl()).resolves.toBe("https://high-end-portfolio.1229773363.workers.dev");
   });
 
   it("strips a trailing slash from NEXT_PUBLIC_SITE_URL", async () => {
-    process.env.NEXT_PUBLIC_SITE_URL = "https://high-end-portfolio.vercel.app/";
-    await expect(loadUrl()).resolves.toBe("https://high-end-portfolio.vercel.app");
+    process.env.NEXT_PUBLIC_SITE_URL = "https://high-end-portfolio.1229773363.workers.dev/";
+    await expect(loadUrl()).resolves.toBe("https://high-end-portfolio.1229773363.workers.dev");
   });
 });

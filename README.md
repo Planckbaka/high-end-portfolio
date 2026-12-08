@@ -2,9 +2,9 @@
 
 An English personal engineering blog about Go backends, Python workloads, and the mechanics of model inference. Built with Next.js 16, React 19, Tailwind CSS 4, and the OpenNext Cloudflare adapter.
 
-Public site: https://high-end-portfolio.vercel.app
+Public site: https://high-end-portfolio.1229773363.workers.dev
 
-Cloudflare Workers can still host a deploy. Canonical metadata uses this Vercel origin unless `NEXT_PUBLIC_SITE_URL` is set at build time.
+Vercel still deploys this repository as a mirror. Canonical metadata uses the Workers origin unless `NEXT_PUBLIC_SITE_URL` is set at build time.
 
 The site includes 18 articles and six runnable [Engineering Labs](labs/README.md). Experiments use synthetic inputs and CPU execution; they do not claim production or GPU performance.
 
