@@ -10,6 +10,7 @@ export default function ContactClient() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [pending, setPending] = useState(false);
   const [status, setStatus] = useState("");
+  const [copyStatus, setCopyStatus] = useState("");
   const honeypot = useRef("");
   const submitting = useRef(false);
   const attempt = useRef<{ payload: string; key: string } | null>(null);
@@ -78,6 +79,14 @@ export default function ContactClient() {
       return next;
     });
   }
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(contactDetails.email);
+      setCopyStatus("Email copied to clipboard.");
+    } catch {
+      setCopyStatus("Clipboard unavailable. Select the email to copy it.");
+    }
+  }
   return (
     <div className="site-shell">
       <header className="page-heading">
@@ -93,6 +102,12 @@ export default function ContactClient() {
           <a className="text-link" href={`mailto:${contactDetails.email}`}>
             {contactDetails.email} ↗
           </a>
+          <button type="button" className="button" onClick={copyEmail} aria-label="Copy email">
+            Copy email
+          </button>
+          <p className="sr-only" aria-live="polite">
+            {copyStatus}
+          </p>
           <p>{contactDetails.location}</p>
           {socialLinks.map((link) => (
             <a
