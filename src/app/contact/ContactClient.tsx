@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -10,6 +10,8 @@ export default function ContactClient() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [pending, setPending] = useState(false);
   const [status, setStatus] = useState("");
+  const [emailCopied, setEmailCopied] = useState(false);
+  const [copyStatus, setCopyStatus] = useState("");
   const honeypot = useRef("");
   const submitting = useRef(false);
   const attempt = useRef<{ payload: string; key: string } | null>(null);
@@ -78,6 +80,24 @@ export default function ContactClient() {
       return next;
     });
   }
+  useEffect(() => {
+    if (!emailCopied && !copyStatus) return;
+    const id = window.setTimeout(() => {
+      setEmailCopied(false);
+      setCopyStatus("");
+    }, 2000);
+    return () => window.clearTimeout(id);
+  }, [emailCopied, copyStatus]);
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(contactDetails.email);
+      setEmailCopied(true);
+      setCopyStatus("Email copied to clipboard.");
+    } catch {
+      setEmailCopied(false);
+      setCopyStatus("Clipboard unavailable. Select the email to copy it.");
+    }
+  }
   return (
     <div className="site-shell">
       <header className="page-heading">
@@ -90,9 +110,22 @@ export default function ContactClient() {
       <div className="contact-layout">
         <div className="contact-details">
           <p className="eyebrow">Find me here</p>
-          <a className="text-link" href={`mailto:${contactDetails.email}`}>
-            {contactDetails.email} ↗
-          </a>
+          <div className="contact-email">
+            <a className="text-link" href={`mailto:${contactDetails.email}`}>
+              {contactDetails.email} ↗
+            </a>
+            <button
+              type="button"
+              className="text-link"
+              onClick={copyEmail}
+              aria-label={emailCopied ? "Email copied" : "Copy contact email"}
+            >
+              {emailCopied ? "Copied" : "Copy email"}
+            </button>
+            <span className="sr-only" aria-live="polite">
+              {copyStatus}
+            </span>
+          </div>
           <p>{contactDetails.location}</p>
           {socialLinks.map((link) => (
             <a
