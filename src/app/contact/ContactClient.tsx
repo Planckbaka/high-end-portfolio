@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -10,10 +10,24 @@ export default function ContactClient() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [pending, setPending] = useState(false);
   const [status, setStatus] = useState("");
+  const [copyStatus, setCopyStatus] = useState("");
   const honeypot = useRef("");
   const submitting = useRef(false);
   const attempt = useRef<{ payload: string; key: string } | null>(null);
   const FIELD_ORDER = ["name", "email", "message"] as const;
+  useEffect(() => {
+    if (!copyStatus) return;
+    const id = window.setTimeout(() => setCopyStatus(""), 2500);
+    return () => window.clearTimeout(id);
+  }, [copyStatus]);
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(contactDetails.email);
+      setCopyStatus("Email copied to clipboard.");
+    } catch {
+      setCopyStatus("Clipboard unavailable. Select the email to copy it.");
+    }
+  }
   async function submit(event: React.FormEvent) {
     event.preventDefault();
     if (submitting.current) return;
@@ -93,6 +107,12 @@ export default function ContactClient() {
           <a className="text-link" href={`mailto:${contactDetails.email}`}>
             {contactDetails.email} ↗
           </a>
+          <button type="button" className="text-link copy-email" onClick={copyEmail}>
+            Copy email
+          </button>
+          <span className="sr-only" aria-live="polite">
+            {copyStatus}
+          </span>
           <p>{contactDetails.location}</p>
           {socialLinks.map((link) => (
             <a

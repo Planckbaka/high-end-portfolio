@@ -901,6 +901,16 @@ img {
   gap: 20px;
   font-size: 15px;
 }
+.contact-details .copy-email {
+  background: none;
+  border: 0;
+  padding-inline: 0;
+  color: inherit;
+  font: inherit;
+}
+.contact-details .copy-email:hover {
+  color: var(--accent);
+}
 .contact-form {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -1091,7 +1101,8 @@ main[tabindex="-1"]:focus-visible {
   .article-layout {
     display: block;
     padding-top: 24px;
-  }  .desktop-toc {
+  }
+  .desktop-toc {
     display: none;
   }
   .mobile-toc {
