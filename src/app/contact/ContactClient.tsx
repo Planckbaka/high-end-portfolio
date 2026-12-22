@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -10,9 +10,23 @@ export default function ContactClient() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [pending, setPending] = useState(false);
   const [status, setStatus] = useState("");
+  const [copyState, setCopyState] = useState<"idle" | "copied" | "unavailable">("idle");
   const honeypot = useRef("");
   const submitting = useRef(false);
   const attempt = useRef<{ payload: string; key: string } | null>(null);
+  useEffect(() => {
+    if (copyState === "idle") return;
+    const id = window.setTimeout(() => setCopyState("idle"), 2500);
+    return () => window.clearTimeout(id);
+  }, [copyState]);
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(contactDetails.email);
+      setCopyState("copied");
+    } catch {
+      setCopyState("unavailable");
+    }
+  }
   const FIELD_ORDER = ["name", "email", "message"] as const;
   async function submit(event: React.FormEvent) {
     event.preventDefault();
@@ -90,9 +104,25 @@ export default function ContactClient() {
       <div className="contact-layout">
         <div className="contact-details">
           <p className="eyebrow">Find me here</p>
-          <a className="text-link" href={`mailto:${contactDetails.email}`}>
-            {contactDetails.email} ↗
-          </a>
+          <div className="contact-email">
+            <a className="text-link" href={`mailto:${contactDetails.email}`}>
+              {contactDetails.email} ↗
+            </a>
+            <button type="button" className="text-link contact-copy" onClick={copyEmail}>
+              {copyState === "copied"
+                ? "Copied"
+                : copyState === "unavailable"
+                  ? "Select email"
+                  : "Copy email"}
+            </button>
+            <span className="sr-only" aria-live="polite">
+              {copyState === "copied"
+                ? "Contact email copied to clipboard"
+                : copyState === "unavailable"
+                  ? "Clipboard unavailable. Select the email address to copy it."
+                  : ""}
+            </span>
+          </div>
           <p>{contactDetails.location}</p>
           {socialLinks.map((link) => (
             <a
