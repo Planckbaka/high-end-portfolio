@@ -6,7 +6,7 @@ Public site: https://high-end-portfolio.1229773363.workers.dev
 
 Vercel still deploys this repository as a mirror. Canonical metadata uses the Workers origin unless `NEXT_PUBLIC_SITE_URL` is set at build time.
 
-The site includes 18 articles and six runnable [Engineering Labs](labs/README.md). Experiments use synthetic inputs and CPU execution; they do not claim production or GPU performance.
+The site includes 27 articles and twelve runnable [Engineering Labs](labs/README.md). Experiments use synthetic inputs and CPU execution; they do not claim production or GPU performance.
 
 ## Run locally
 
@@ -39,6 +39,6 @@ See the [lab README](labs/README.md) for Go race tests, Python tests, CPU tensor
 - [Implementation and validation record](docs/rebuild/VALIDATION.md)
 - [Sources and scope](docs/rebuild/PROVENANCE.md)
 
-Article Markdown lives in `content/articles`. The validated, sanitized and syntax-highlighted output is generated into `src/lib/articles-data.json` because the Worker cannot read local Markdown at runtime. Page bodies render on the server; search, theme choice, table-of-contents tracking and copying are small client interactions. Public listings receive metadata only.
+Article Markdown lives in `content/articles`. The validated, sanitized and syntax-highlighted output is generated into `src/lib/articles-index.json` and `src/lib/articles-content/` because the Worker cannot read local Markdown at runtime. Page bodies render on the server; search, theme choice, table-of-contents tracking and copying are small client interactions. Public listings receive metadata only.
 
 Contact delivery keeps the existing Resend integration. Configure secrets only through the existing environment/deployment setup; never place credentials in article content or lab downloads. Contact verification uses mocked responses and sends no email.
