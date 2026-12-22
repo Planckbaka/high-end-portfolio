@@ -901,6 +901,22 @@ img {
   gap: 20px;
   font-size: 15px;
 }
+.contact-email {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+.contact-copy-email {
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.contact-copy-email:hover {
+  color: var(--accent);
+}
 .contact-form {
   background: var(--surface);
   border: 1px solid var(--border);

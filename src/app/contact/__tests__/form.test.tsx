@@ -1,4 +1,5 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { contactDetails } from "@/config/data";
 import ContactClient from "../ContactClient";
 function fill() {
   fireEvent.change(screen.getByLabelText("Name"), { target: { value: "Example Reader" } });
@@ -63,4 +64,24 @@ it("associates schema errors with fields and does not send invalid input", async
   expect(fetch).not.toHaveBeenCalled();
   expect(screen.getByLabelText("Name")).toHaveAttribute("aria-invalid", "true");
   expect(screen.getByLabelText("Name")).toHaveAccessibleDescription("Enter your name.");
+});
+it("copies the public contact email from a keyboard-focusable control", async () => {
+  const writeText = jest.fn().mockResolvedValue(undefined);
+  Object.defineProperty(navigator, "clipboard", {
+    configurable: true,
+    value: { writeText },
+  });
+  render(<ContactClient />);
+  const copy = screen.getByRole("button", { name: "Copy email" });
+  expect(copy).toHaveAttribute("type", "button");
+  expect(copy).not.toHaveAttribute("tabindex", "-1");
+  copy.focus();
+  expect(copy).toHaveFocus();
+  fireEvent.click(copy);
+  await waitFor(() => expect(writeText).toHaveBeenCalledWith(contactDetails.email));
+  expect(screen.getByRole("button", { name: "Email copied" })).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: new RegExp(contactDetails.email) })).toHaveAttribute(
+    "href",
+    `mailto:${contactDetails.email}`
+  );
 });
