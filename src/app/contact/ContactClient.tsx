@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -10,6 +10,7 @@ export default function ContactClient() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [pending, setPending] = useState(false);
   const [status, setStatus] = useState("");
+  const [emailCopyState, setEmailCopyState] = useState<"idle" | "copied" | "unavailable">("idle");
   const honeypot = useRef("");
   const submitting = useRef(false);
   const attempt = useRef<{ payload: string; key: string } | null>(null);
@@ -67,6 +68,19 @@ export default function ContactClient() {
       setPending(false);
     }
   }
+  useEffect(() => {
+    if (emailCopyState === "idle") return;
+    const id = window.setTimeout(() => setEmailCopyState("idle"), 2500);
+    return () => window.clearTimeout(id);
+  }, [emailCopyState]);
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(contactDetails.email);
+      setEmailCopyState("copied");
+    } catch {
+      setEmailCopyState("unavailable");
+    }
+  }
   function change(event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
     const { name, value } = event.target;
     setValues((previous) => ({ ...previous, [name]: value }));
@@ -90,9 +104,21 @@ export default function ContactClient() {
       <div className="contact-layout">
         <div className="contact-details">
           <p className="eyebrow">Find me here</p>
-          <a className="text-link" href={`mailto:${contactDetails.email}`}>
-            {contactDetails.email} ↗
-          </a>
+          <div className="contact-email">
+            <a className="text-link" href={`mailto:${contactDetails.email}`}>
+              {contactDetails.email} ↗
+            </a>
+            <button type="button" className="text-link contact-copy" onClick={copyEmail}>
+              {emailCopyState === "copied" ? "Copied" : "Copy email"}
+            </button>
+            <span className="sr-only" aria-live="polite">
+              {emailCopyState === "copied"
+                ? "Email copied to clipboard"
+                : emailCopyState === "unavailable"
+                  ? "Clipboard unavailable. Use the email link to copy the address."
+                  : ""}
+            </span>
+          </div>
           <p>{contactDetails.location}</p>
           {socialLinks.map((link) => (
             <a
