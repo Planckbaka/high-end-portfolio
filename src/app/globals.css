@@ -901,6 +901,19 @@ img {
   gap: 20px;
   font-size: 15px;
 }
+.contact-email {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+.contact-email button {
+  background: none;
+  border: 0;
+  padding-inline: 0;
+  color: inherit;
+  font: inherit;
+}
 .contact-form {
   background: var(--surface);
   border: 1px solid var(--border);
