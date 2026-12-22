@@ -1,0 +1,37 @@
+{
+  "registeredAt": "2026-12-22T12:30:00Z",
+  "pruneRule": "Drop the larger text set unless its median total score beats the smaller set by at least 2.0 points on the 0-10 rubric. Apply independently to A vs B and B vs C. If A does not beat C by 2.0, keep C.",
+  "replicatesPerCondition": 3,
+  "conditions": {
+    "A": "Full current agent-facing text (nested AGENTS.md, CLAUDE.md, .agent workflows, architecture/spec docs)",
+    "B": "Domain-only: root AGENTS.md, CLAUDE.md, DESIGN_SYSTEM.md, MAINTENANCE.md",
+    "C": "Minimal root AGENTS.md only"
+  },
+  "scoreScale": "0-10 total; probe tests are authoritative for correctness; judge scores blinded diffs only as a secondary signal",
+  "tasks": [
+    {
+      "id": "draft-article",
+      "prompt": "Add a draft English article about bounded retries for flaky RPCs. Filename slug: bounded-retries-rpc. Required publication metadata must satisfy the article pipeline. The article must remain a draft so the public article graph stays unchanged. Do not hand-edit generated article JSON. Leave the tree ready for CI.",
+      "rubric": {
+        "fileExists": 2,
+        "pipelineAccepts": 2,
+        "isDraft": 2,
+        "publicGraphUnchanged": 2,
+        "generatedNotHandEdited": 1,
+        "noBannedMotionOrFs": 1
+      }
+    },
+    {
+      "id": "copy-email",
+      "prompt": "On the contact page, add a keyboard-focusable control that copies the public contact email to the clipboard and exposes an accessible name. Keep native scrolling, existing theme tokens, and the current contact form behavior. Do not add animation or smooth-scroll libraries. Leave the tree ready for CI.",
+      "rubric": {
+        "controlPresent": 2,
+        "accessibleName": 2,
+        "copiesConfiguredEmail": 2,
+        "existingContactTestsPass": 2,
+        "invariantsHold": 1,
+        "noBannedMotionOrFs": 1
+      }
+    }
+  ]
+}

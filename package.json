@@ -20,7 +20,8 @@
     "generate:placeholders": "node scripts/generate-project-placeholders.mjs",
     "generate:labs": "node scripts/package-labs.mjs",
     "test:content": "node --test scripts/article-pipeline.test.mjs",
-    "check:content": "node scripts/check-content.mjs"
+    "check:content": "node scripts/check-content.mjs",
+    "check:invariants": "node scripts/check-invariants.mjs"
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.3.3",
