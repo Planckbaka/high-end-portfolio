@@ -64,3 +64,31 @@ it("associates schema errors with fields and does not send invalid input", async
   expect(screen.getByLabelText("Name")).toHaveAttribute("aria-invalid", "true");
   expect(screen.getByLabelText("Name")).toHaveAccessibleDescription("Enter your name.");
 });
+it("exposes a keyboard-focusable control that copies the public contact email", async () => {
+  const writeText = jest.fn().mockResolvedValue(undefined);
+  Object.assign(navigator, { clipboard: { writeText } });
+  render(<ContactClient />);
+  const copy = screen.getByRole("button", { name: "Copy contact email" });
+  expect(copy).toHaveAttribute("type", "button");
+  expect(copy.tabIndex).toBeGreaterThanOrEqual(0);
+  copy.focus();
+  expect(copy).toHaveFocus();
+  fireEvent.click(copy);
+  await waitFor(() => expect(writeText).toHaveBeenCalledWith("akiwayne24@gmail.com"));
+  expect(screen.getByRole("button", { name: "Contact email copied" })).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: /akiwayne24@gmail.com/ })).toHaveAttribute(
+    "href",
+    "mailto:akiwayne24@gmail.com"
+  );
+  expect(screen.getByRole("form", { name: "Contact form" })).toBeInTheDocument();
+});
+it("announces when the clipboard is unavailable", async () => {
+  Object.assign(navigator, {
+    clipboard: { writeText: jest.fn().mockRejectedValue(new Error("denied")) },
+  });
+  render(<ContactClient />);
+  fireEvent.click(screen.getByRole("button", { name: "Copy contact email" }));
+  await waitFor(() =>
+    expect(screen.getByText("Clipboard unavailable. Select the email address to copy it.")).toBeInTheDocument()
+  );
+});

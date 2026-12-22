@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -10,9 +10,29 @@ export default function ContactClient() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [pending, setPending] = useState(false);
   const [status, setStatus] = useState("");
+  const [emailCopied, setEmailCopied] = useState(false);
+  const [copyStatus, setCopyStatus] = useState("");
   const honeypot = useRef("");
   const submitting = useRef(false);
   const attempt = useRef<{ payload: string; key: string } | null>(null);
+  useEffect(() => {
+    if (!emailCopied) return;
+    const id = window.setTimeout(() => {
+      setEmailCopied(false);
+      setCopyStatus("");
+    }, 2000);
+    return () => window.clearTimeout(id);
+  }, [emailCopied]);
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(contactDetails.email);
+      setEmailCopied(true);
+      setCopyStatus("Contact email copied to clipboard.");
+    } catch {
+      setEmailCopied(false);
+      setCopyStatus("Clipboard unavailable. Select the email address to copy it.");
+    }
+  }
   const FIELD_ORDER = ["name", "email", "message"] as const;
   async function submit(event: React.FormEvent) {
     event.preventDefault();
@@ -93,6 +113,17 @@ export default function ContactClient() {
           <a className="text-link" href={`mailto:${contactDetails.email}`}>
             {contactDetails.email} ↗
           </a>
+          <button
+            type="button"
+            className="text-link contact-copy"
+            onClick={copyEmail}
+            aria-label={emailCopied ? "Contact email copied" : "Copy contact email"}
+          >
+            {emailCopied ? "Copied" : "Copy email"}
+          </button>
+          <span className="sr-only" aria-live="polite">
+            {copyStatus}
+          </span>
           <p>{contactDetails.location}</p>
           {socialLinks.map((link) => (
             <a
