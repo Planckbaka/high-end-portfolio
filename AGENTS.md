@@ -1,12 +1,10 @@
 # high-end-portfolio
 
-Cloudflare Workers cannot read the filesystem at runtime. Article HTML is generated into `src/lib/articles-index.json` and `src/lib/articles-content/`. After editing Markdown or lab includes, run `npm run generate:articles`. Do not hand-edit those generated files.
+Cloudflare Workers cannot read the filesystem at runtime. After editing Markdown or lab includes, run `npm run generate:articles`. Do not hand-edit `src/lib/articles-index.json` or `src/lib/articles-content/`.
 
-Use `npm run build:cf` for the Worker build. `npm run build` is the Next.js build only.
+Use `npm run build:cf` for the Worker build.
 
-Public article categories are Go, Python, LLM, Systems, and Interface. `excerpt` is required. Drafts stay out of the public graph.
-
-Visual review, employment claims, and live email delivery are not covered by CI. Do not invent metrics, send real contact messages, or treat a Next.js production build as an edge-runtime deploy.
+Do not invent metrics, send real contact messages, or treat a Next.js production build as an edge-runtime deploy.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
