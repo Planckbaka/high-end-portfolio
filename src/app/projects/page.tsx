@@ -79,74 +79,102 @@ export default function Projects() {
             <section aria-label={`${project.title} evidence`}>
               <h3>Inspect the evidence</h3>
               <div className="inline-links">
-                <Link
-                  className="text-link"
-                  href={
-                    project.id === "pi-go"
-                      ? "/labs/go/agent"
-                      : project.id === "gemini-research"
-                        ? "/labs/llm/flagship-2026"
-                        : "/labs"
-                  }
-                >
-                  {project.id === "pi-go"
-                    ? "Teaching implementation ↗"
-                    : project.id === "gemini-research"
-                      ? "2026 Flagship & Muon lab ↗"
-                      : "Reproduction guide ↗"}
-                </Link>
-                <Link
-                  className="text-link"
-                  href={
-                    project.id === "pi-go"
-                      ? "/labs/go/gateway"
-                      : project.id === "gemini-research"
-                        ? "/labs/llm/roofline-flash"
-                        : "/labs/llm/kv-cache"
-                  }
-                >
-                  {project.id === "pi-go"
-                    ? "Gateway admission lab ↗"
-                    : project.id === "gemini-research"
-                      ? "Roofline & Online Softmax lab ↗"
-                      : "Decoder & KV cache lab ↗"}
-                </Link>
-                {project.id !== "pi-go" && (
-                  <a
-                    className="text-link"
-                    href={
-                      project.id === "gemini-research"
-                        ? "/series/llm-ai-infra"
-                        : "/labs/results/cache-results.json"
-                    }
-                  >
-                    {project.id === "gemini-research"
-                      ? "Nine-part research monograph ↗"
-                      : "Raw CPU measurements ↗"}
-                  </a>
+                {project.id === "iroha-code" ? (
+                  <>
+                    <a
+                      className="text-link"
+                      href="https://github.com/Planckbaka/iroha-code"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      GitHub repository ↗<span className="sr-only">(opens in a new tab)</span>
+                    </a>
+                    <a
+                      className="text-link"
+                      href="https://github.com/Planckbaka/iroha-code/releases"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      GitHub Releases ↗<span className="sr-only">(opens in a new tab)</span>
+                    </a>
+                  </>
+                ) : (
+                  <>
+                    <Link
+                      className="text-link"
+                      href={
+                        project.id === "pi-go"
+                          ? "/labs/go/agent"
+                          : project.id === "gemini-research"
+                            ? "/labs/llm/flagship-2026"
+                            : "/labs"
+                      }
+                    >
+                      {project.id === "pi-go"
+                        ? "Teaching implementation ↗"
+                        : project.id === "gemini-research"
+                          ? "2026 Flagship & Muon lab ↗"
+                          : "Reproduction guide ↗"}
+                    </Link>
+                    <Link
+                      className="text-link"
+                      href={
+                        project.id === "pi-go"
+                          ? "/labs/go/gateway"
+                          : project.id === "gemini-research"
+                            ? "/labs/llm/roofline-flash"
+                            : "/labs/llm/kv-cache"
+                      }
+                    >
+                      {project.id === "pi-go"
+                        ? "Gateway admission lab ↗"
+                        : project.id === "gemini-research"
+                          ? "Roofline & Online Softmax lab ↗"
+                          : "Decoder & KV cache lab ↗"}
+                    </Link>
+                    {project.id !== "pi-go" && (
+                      <a
+                        className="text-link"
+                        href={
+                          project.id === "gemini-research"
+                            ? "/series/llm-ai-infra"
+                            : "/labs/results/cache-results.json"
+                        }
+                      >
+                        {project.id === "gemini-research"
+                          ? "Nine-part research monograph ↗"
+                          : "Raw CPU measurements ↗"}
+                      </a>
+                    )}
+                    <a className="text-link" href="/labs/engineering-labs.zip" download>
+                      Download labs ↓
+                    </a>
+                  </>
                 )}
-                <a className="text-link" href="/labs/engineering-labs.zip" download>
-                  Download labs ↓
-                </a>
               </div>
               <p>
-                Small teaching implementations; these files do not establish production or GPU
-                performance.
+                {project.id === "iroha-code"
+                  ? "Source, Apache-2.0 license, and macOS/Linux release binaries live on GitHub. Install from main with go install github.com/Planckbaka/iroha-code/cmd/iroha@main, or use @latest for tagged releases."
+                  : "Small teaching implementations; these files do not establish production or GPU performance."}
               </p>
             </section>
-            <h3>Read the accompanying work</h3>
-            <ul>
-              {project.articles.map((slug) => {
-                const article = articles.find((a) => a.slug === slug);
-                return article ? (
-                  <li key={slug}>
-                    <Link className="text-link" href={`/articles/${slug}`}>
-                      {article.title}
-                    </Link>
-                  </li>
-                ) : null;
-              })}
-            </ul>
+            {project.articles.length > 0 && (
+              <>
+                <h3>Read the accompanying work</h3>
+                <ul>
+                  {project.articles.map((slug) => {
+                    const article = articles.find((a) => a.slug === slug);
+                    return article ? (
+                      <li key={slug}>
+                        <Link className="text-link" href={`/articles/${slug}`}>
+                          {article.title}
+                        </Link>
+                      </li>
+                    ) : null;
+                  })}
+                </ul>
+              </>
+            )}
           </div>
         </article>
       ))}

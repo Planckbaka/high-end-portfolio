@@ -8,6 +8,26 @@ export const navItems: NavItem[] = [
 ];
 export const projects: Project[] = [
   {
+    id: "iroha-code",
+    title: "iroha-code",
+    category: "Flagship coding agent",
+    description:
+      "Interactive, terminal-native AI coding-agent CLI in Go, with local file editing, shell execution, multi-provider LLM routing, and a custom Lipgloss/Glamour TUI.",
+    tags: ["Go 1.26", "Lipgloss / Glamour", "MCP", "HITL", "Apache-2.0"],
+    problem:
+      "A terminal coding agent has to edit local files, run shell commands, and route model calls while keeping permission decisions and session state inspectable.",
+    contribution:
+      "iroha-code is an interactive, terminal-native AI coding-agent CLI in Go. It edits local files, executes shell commands, and routes across Genkit, OpenAI-compatible, and Anthropic providers. The interface is a custom Lipgloss/Glamour differential-redraw TUI. The same CLI covers tiered HITL permissions and auto-review, durable sessions, an MCP/skills/plugin marketplace, headless --print / JSON mode, and in-session /model switching.",
+    tradeoff:
+      "The TUI stays custom and terminal-native: Lipgloss and Glamour handle layout and Markdown, and the renderer redraws differentially. File writes and shell execution stay behind tiered human-in-the-loop permissions, with auto-review on the paths the permission model treats as trusted.",
+    validation:
+      "The public repository is Apache-2.0 and targets Go 1.26. GitHub Releases publish macOS and Linux binaries. The CLI can also be installed with go install github.com/Planckbaka/iroha-code/cmd/iroha@main, or with @latest for tagged releases.",
+    limitations:
+      "GitHub Releases currently cover macOS and Linux binaries. Interactive TUI use and headless --print / JSON mode are distinct run modes of the same CLI. Provider routing depends on the configured Genkit, OpenAI-compatible, or Anthropic backend.",
+    articles: [],
+    url: "https://github.com/Planckbaka/iroha-code",
+  },
+  {
     id: "gemini-research",
     title: "LLM & AI Infra Research",
     category: "Systems & mathematical monograph",
