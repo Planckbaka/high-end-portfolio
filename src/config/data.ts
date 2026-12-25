@@ -26,21 +26,6 @@ export const projects: Project[] = [
       "GitHub Releases currently cover macOS and Linux binaries. Interactive TUI use and headless --print / JSON mode are distinct run modes of the same CLI. Provider routing depends on the configured Genkit, OpenAI-compatible, or Anthropic backend.",
     articles: [],
     url: "https://github.com/Planckbaka/iroha-code",
-    urlLabel: "GitHub repository",
-    evidence: [
-      {
-        href: "https://github.com/Planckbaka/iroha-code",
-        label: "GitHub repository ↗",
-        external: true,
-      },
-      {
-        href: "https://github.com/Planckbaka/iroha-code/releases",
-        label: "GitHub Releases ↗",
-        external: true,
-      },
-    ],
-    evidenceNote:
-      "Source, Apache-2.0 license, and macOS/Linux release binaries live on GitHub. Install from main with go install github.com/Planckbaka/iroha-code/cmd/iroha@main, or use @latest for tagged releases.",
   },
   {
     id: "gemini-research",
