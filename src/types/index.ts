@@ -1,3 +1,9 @@
+export interface ProjectEvidenceLink {
+  href: string;
+  label: string;
+  external?: boolean;
+  download?: boolean;
+}
 export interface Project {
   id: string;
   title: string;
@@ -11,6 +17,9 @@ export interface Project {
   limitations: string;
   articles: string[];
   url?: string;
+  urlLabel?: string;
+  evidence?: ProjectEvidenceLink[];
+  evidenceNote?: string;
 }
 export interface PaperReference {
   title: string;
