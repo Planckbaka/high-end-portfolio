@@ -21,7 +21,7 @@ labPath: "labs/go/gateway"
 ---
 ```
 
-Remove optional series/lab fields when they do not apply. Drafts are excluded from the generated article registry, and therefore from public listings, search, static routes, sitemap and share-card generation. AGENTS.md, CLAUDE.md, README.md and hidden files are not articles. Invalid metadata fails generation. Do not use future promises as published evidence.
+Remove optional series/lab fields when they do not apply. Drafts are excluded from the generated article registry, and therefore from public listings, search, static routes, sitemap and share-card generation. AGENTS.md, README.md and hidden files are not articles. Invalid metadata fails generation. Do not use future promises as published evidence.
 
 Heading anchors and reading time are generated. Use unique descriptive headings. Code fences are highlighted at build time by Shiki using the explicit language allowlist in `scripts/article-pipeline.mjs`; extend that list intentionally when adding a language. Sanitization runs before the trusted highlighter creates static HTML.
 
